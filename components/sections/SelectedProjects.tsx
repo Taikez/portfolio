@@ -31,36 +31,39 @@ export function SelectedProjectsSection() {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
 
-      mm.add("(min-width: 768px)", () => {
-        const getScrollAmount = () => {
-          const lastCard = track.lastElementChild as HTMLElement | null;
+      mm.add(
+        "(min-width: 768px) and (hover: hover) and (pointer: fine)",
+        () => {
+          const getScrollAmount = () => {
+            const lastCard = track.lastElementChild as HTMLElement | null;
 
-          if (!lastCard) return 0;
+            if (!lastCard) return 0;
 
-          const currentX = Number(gsap.getProperty(track, "x")) || 0;
+            const currentX = Number(gsap.getProperty(track, "x")) || 0;
 
-          const lastCardRight =
-            lastCard.getBoundingClientRect().right - currentX;
+            const lastCardRight =
+              lastCard.getBoundingClientRect().right - currentX;
 
-          const viewportRight = viewport.getBoundingClientRect().right;
+            const viewportRight = viewport.getBoundingClientRect().right;
 
-          return Math.max(0, Math.ceil(lastCardRight - viewportRight));
-        };
+            return Math.max(0, Math.ceil(lastCardRight - viewportRight));
+          };
 
-        gsap.to(track, {
-          x: () => -getScrollAmount(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top top",
-            end: () => `+=${getScrollAmount()}`,
-            pin: true,
-            scrub: 1,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
-        });
-      });
+          gsap.to(track, {
+            x: () => -getScrollAmount(),
+            ease: "none",
+            scrollTrigger: {
+              trigger: section,
+              start: "top top",
+              end: () => `+=${getScrollAmount()}`,
+              pin: true,
+              scrub: 1,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            },
+          });
+        },
+      );
 
       return () => mm.revert();
     }, section);
@@ -99,8 +102,12 @@ export function SelectedProjectsSection() {
       </div>
 
       {/* Horizontal Scroll Track */}
-      <div ref={viewportRef} className="relative w-full overflow-hidden">
-        <div ref={trackRef} className="flex w-max gap-6 md:gap-8 pb-12">
+
+      <div ref={viewportRef} className="projects-viewport relative w-full">
+        <div
+          ref={trackRef}
+          className="projects-track flex w-max gap-6 md:gap-8 pb-12"
+        >
           {featuredProjects.map((project, index) => (
             <Link
               key={project.slug}
@@ -225,6 +232,13 @@ export function SelectedProjectsSection() {
               </span>
             </div>
           </Link>
+        </div>
+        {/* Scroll hint */}
+        <div className="projects-scroll-hint flex items-center justify-center gap-2 pb-2 text-muted-foreground">
+          <span className="text-xs font-semibold uppercase tracking-[0.2em]">
+            Swipe to explore
+          </span>
+          <ArrowRight className="w-4 h-4 animate-pulse" />
         </div>
       </div>
 

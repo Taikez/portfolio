@@ -64,3 +64,40 @@
   -ms-overflow-style: none; /* IE and Edge */
   scrollbar-width: none; /* Firefox */
 }
+
+/* Touchscreen project carousel */
+@media (hover: none), (pointer: coarse), (any-pointer: coarse) {
+  .projects-viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    touch-action: pan-x pan-y;
+  }
+
+  .projects-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .projects-track {
+    transform: none !important;
+  }
+
+  .projects-track > a {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .projects-scroll-hint {
+    display: flex;
+  }
+}
+
+/* Hide the hint on desktop */
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  .projects-scroll-hint {
+    display: none;
+  }
+}

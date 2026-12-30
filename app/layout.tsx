@@ -30,7 +30,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning className={montserrat.variable}>
-      <body className="font-sans min-h-screen bg-background text-foreground antialiased selection:bg-accent selection:text-accent-foreground md:px-12">
+      <body className="font-sans min-h-screen bg-background text-foreground antialiased selection:bg-accent selection:text-accent-foreground px-5 md:px-12">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-background focus:text-foreground"
