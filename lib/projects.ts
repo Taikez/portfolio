@@ -31,6 +31,19 @@ export type Project = {
   images?: Array<{ src: string; alt: string; caption?: string }>;
 };
 
+export type MayoraProject = {
+  slug: string;
+  title: string;
+  tagline: string;
+  overview: string;
+  role: string;
+  responsibilities: string[];
+  technologies: string[];
+  domain: string;
+  keyFeatures: string[];
+  confidentialityNote?: string;
+};
+
 /**
  * Static project repository.
  * Update placeholders with your real work and metrics.
@@ -526,6 +539,134 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+export const MAYORA_PROJECTS: MayoraProject[] = [
+  {
+    slug: "purchase-requisition-purchase-order",
+    title: "Purchase Requisition & Purchase Order",
+    tagline: "Streamlining factory procurement operations.",
+    domain: "Procurement Management",
+
+    overview:
+      "An enterprise procurement application developed to support the purchasing operations of Mayora's Indonesian factories. The system manages the purchasing process from initial material requests through purchase order creation, providing a centralized workflow for factory procurement activities.",
+
+    role: "Application Developer",
+
+    responsibilities: [
+      "Developed and maintained the Purchase Requisition and Purchase Order applications.",
+      "Implemented and supported business workflows for factory purchasing operations.",
+      "Maintained application functionality to support the operational needs of users across Indonesian factories.",
+      "Contributed to the application's ongoing development in preparation for broader overseas deployment.",
+    ],
+
+    technologies: ["Java", "Spring", "Oracle Database", "Kendo UI"],
+
+    keyFeatures: [
+      "Purchase requisition management",
+      "Purchase order management",
+      "Factory-level procurement workflows",
+      "Centralized purchasing operations",
+    ],
+
+    confidentialityNote:
+      "Application screens, internal workflows, and business data are omitted due to company confidentiality requirements.",
+  },
+
+  {
+    slug: "bidding-management",
+    title: "Bidding Management",
+    tagline: "Bringing vendors and purchasing teams into one bidding workflow.",
+    domain: "Procurement & Vendor Management",
+
+    overview:
+      "A procurement bidding platform designed for purchasing teams across local and overseas factories. The application allows purchasing teams to organize bidding activities, invite vendors to submit quotations, evaluate competing offers, and assign winning vendors. Once the bidding process is completed, the system automatically generates the corresponding Purchase Order.",
+
+    role: "Application Developer",
+
+    responsibilities: [
+      "Developed application functionality to support the procurement bidding process.",
+      "Implemented workflows for organizing bidding activities and inviting vendors.",
+      "Built functionality to manage vendor quotations and bidding results.",
+      "Implemented winner assignment and automated Purchase Order generation.",
+    ],
+
+    technologies: ["Java", "Spring", "Oracle Database", "Kendo UI"],
+
+    keyFeatures: [
+      "Bidding event management",
+      "Vendor invitation and quotation submission",
+      "Vendor selection and winner assignment",
+      "Automated Purchase Order generation",
+      "Support for local and overseas factory operations",
+    ],
+
+    confidentialityNote:
+      "Vendor identities, quotation values, bidding records, and internal procurement rules are not publicly disclosed.",
+  },
+
+  {
+    slug: "analysis-comparison-price",
+    title: "Analysis Comparison Price (ACP)",
+    tagline:
+      "Supporting smarter purchasing decisions through vendor price comparison.",
+    domain: "Procurement & Price Analysis",
+
+    overview:
+      "An internal price comparison application used by purchasing teams to evaluate quotations for the same material across multiple vendors. The platform helps purchasing teams compare available vendor prices and select the winning vendor, determining which supplier will be used for the material purchase.",
+
+    role: "Application Developer",
+
+    responsibilities: [
+      "Developed application functionality for comparing material prices across multiple vendors.",
+      "Implemented workflows for evaluating vendor quotations.",
+      "Built functionality to record and manage the selected winning vendor.",
+      "Supported the purchasing process by connecting vendor selection with material procurement decisions.",
+    ],
+
+    technologies: ["Java", "Spring", "Oracle Database", "Kendo UI"],
+
+    keyFeatures: [
+      "Multi-vendor material price comparison",
+      "Vendor quotation evaluation",
+      "Winning vendor selection",
+      "Purchasing decision support",
+    ],
+
+    confidentialityNote:
+      "Actual vendor quotations, material prices, and purchasing information are excluded due to confidentiality requirements.",
+  },
+
+  {
+    slug: "mayora-lab",
+    title: "Mayora LAB Supplier Portal",
+    tagline: "Connecting laboratory suppliers with purchase order fulfillment.",
+    domain: "Supplier Portal & Order Management",
+
+    overview:
+      "A supplier-facing portal that allows laboratory suppliers to monitor Purchase Orders issued to them and confirm delivery status. Following a supplier's delivery confirmation, the system automatically generates a Goods Received document to support the receiving process.",
+
+    role: "Application Developer",
+
+    responsibilities: [
+      "Developed functionality for the supplier-facing portal.",
+      "Implemented Purchase Order visibility and tracking for laboratory suppliers.",
+      "Built delivery confirmation functionality for suppliers.",
+      "Implemented automated Goods Received document generation following delivery confirmation.",
+    ],
+
+    technologies: ["Java", "Spring", "Oracle Database", "Kendo UI"],
+
+    keyFeatures: [
+      "Supplier portal access",
+      "Purchase Order tracking",
+      "Supplier delivery confirmation",
+      "Automated Goods Received document generation",
+    ],
+
+    confidentialityNote:
+      "Supplier information, internal purchase orders, and company-specific receiving workflows are excluded from public materials.",
+  },
+];
+
 /**
  * Utility queries for server components
  */
@@ -543,4 +684,8 @@ export function getProjectBySlug(slug: string): Project | undefined {
 
 export function getProjectSlugs(): string[] {
   return PROJECTS.map((project) => project.slug);
+}
+
+export function getAllMayoraProjects(): MayoraProject[] {
+  return MAYORA_PROJECTS;
 }
